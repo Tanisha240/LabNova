@@ -1,0 +1,11 @@
+import 'dotenv/config';
+import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs';
+import {User} from '../src/models/User.js';
+if(!process.env.MONGODB_URI || !process.env.ADMIN_EMAIL || !process.env.ADMIN_PASSWORD) throw new Error('Set MONGODB_URI, ADMIN_EMAIL and ADMIN_PASSWORD');
+await mongoose.connect(process.env.MONGODB_URI);
+const email=process.env.ADMIN_EMAIL.toLowerCase();
+const passwordHash=await bcrypt.hash(process.env.ADMIN_PASSWORD,12);
+const admin=await User.findOneAndUpdate({email},{name:process.env.ADMIN_NAME||'LabNova Admin',email,passwordHash,role:'admin',active:true},{upsert:true,returnDocument:'after',setDefaultsOnInsert:true});
+console.log(`Admin ready: ${admin.email}`);
+await mongoose.disconnect();

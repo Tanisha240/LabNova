@@ -1,0 +1,1 @@
+export default function Logo({light=false}) { return <a className={`logo ${light?'logo-light':''}`} href="/"><img className="logo-mark" src="/labnova-logo.png" alt="LabNova logo"/><span>Lab<span>Nova</span></span></a>; }

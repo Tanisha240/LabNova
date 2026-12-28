@@ -1,0 +1,84 @@
+/* Phase 7 — smart lab operations: QR check-in, allocation, sessions, maintenance, activity.
+   Minimalist SaaS styling using the existing LabNova palette. */
+.p7-small{font-size:11px;line-height:1.55;margin:8px 0 0}
+.p7-note{background:#f4ede9;border:1px solid #e0cfc5;color:#4e2e1e;border-radius:9px;padding:10px 13px;font-size:11.5px;line-height:1.6;margin-top:10px}
+.p7-note b{color:#6d1a2e}
+.p7-warn{background:#fdeeee;border-color:#f3c9c9;color:#a32929}
+
+/* QR check-in scanner */
+.p7-scan-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;align-items:start;margin-bottom:14px}
+.p7-scan-grid>*{min-width:0}
+.p7-scan-grid h3,.p7-alloc h3,.p7-actions-card h3{display:flex;align-items:center;gap:7px}
+.p7-camera{position:relative;width:100%;aspect-ratio:16/10;background:#2a0b14;border-radius:10px;overflow:hidden;display:grid;place-items:center;border:1px solid #6d1a2e}
+.p7-camera video{display:none;width:100%;height:100%;object-fit:cover}
+.p7-camera video.on{display:block}
+.p7-camera-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#eadabb;text-align:center;padding:20px;font-size:11.5px;line-height:1.55}
+.p7-camera-empty p{margin:0;max-width:260px}
+
+/* Verification result */
+.p7-result{margin-top:14px}
+.p7-result-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:12.5px;color:#6d1a2e}
+.p7-kv{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:0}
+.p7-kv>div{border-top:1px solid #f8f4ec;padding-top:8px;min-width:0}
+.p7-kv dt{font-size:9.5px;text-transform:uppercase;letter-spacing:.4px;color:#7a5d47;margin-bottom:3px}
+.p7-kv dd{margin:0;font-size:11.5px;color:#6d1a2e;line-height:1.5;overflow-wrap:anywhere;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.p7-actions-card{margin-top:14px}
+
+/* Computer allocation */
+.p7-alloc{margin-top:14px;border-color:#ecdec2}
+.p7-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.p7-option{display:flex;gap:10px;align-items:flex-start;border:1px solid #f6f0e3;border-radius:9px;padding:10px 11px;background:#fff8e7;cursor:pointer}
+.p7-option.on{border-color:#6d1a2e;background:#f9f1ed}
+.p7-option.off{opacity:.55;background:#fcfaf5;cursor:not-allowed}
+.p7-option input{margin-top:2px;accent-color:#6d1a2e;flex:none}
+.p7-option-body{display:grid;gap:2px;min-width:0}
+.p7-option-body b{font-size:12px;color:#6d1a2e}
+.p7-option-body small{font-size:10.5px;color:#7a5d46;line-height:1.45}
+.p7-option-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px}
+
+/* Maintenance overview */
+.p7-ov-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
+.p7-ov-grid>div{border:1px solid #f6f0e3;border-radius:9px;padding:10px 12px;background:#fefdfa;min-width:0}
+.p7-ov-grid small{display:block;font-size:9.5px;color:#7a5d47;margin-bottom:4px}
+.p7-ov-grid b{font:800 17px Manrope,sans-serif;color:#6d1a2e}
+
+/* Activity history */
+.p7-activity-filter{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.p7-activity-filter .p3-field{margin:0;min-width:240px;flex:1 1 240px}
+.p7-activity{display:grid}
+.p7-activity-row{display:grid;grid-template-columns:170px 1fr;gap:12px;padding:10px 0;border-top:1px solid #f8f4ec;align-items:start}
+.p7-activity-row:first-child{border-top:0;padding-top:0}
+.p7-tag{justify-self:start;display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.3px;color:#6d1a2e;background:#f0e4de;border-radius:5px;padding:4px 7px;text-transform:uppercase;line-height:1.35}
+.p7-activity-body p{margin:0;font-size:11.5px;color:#6d1a2e;line-height:1.55;overflow-wrap:anywhere}
+.p7-activity-body small{display:block;font-size:10px;color:#7a5d47;margin-top:3px;line-height:1.5}
+
+/* Booking cards on dashboards */
+.p7-booking-list{display:grid;gap:10px}
+.p7-booking-item{border:1px solid #f6f0e3;border-radius:10px;padding:11px 12px;display:grid;gap:6px;background:#fff8e7}
+.p7-booking-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.p7-booking-head b{font-size:12.5px;color:#6d1a2e}
+.p7-booking-meta{font-size:11px;color:#896f51;line-height:1.55}
+.p7-booking-meta b{color:#6d1a2e}
+.p7-qr-row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.p7-qr-mini{display:block;width:104px;height:104px;border:1px solid #f6f0e3;border-radius:8px;padding:6px;background:#fff8e7;image-rendering:pixelated;flex:none}
+.p7-qr-caption{font-size:10.5px;color:#7a5d46;line-height:1.5;margin:4px 0 0}
+.p7-detail-kv{display:grid;gap:6px;margin:10px 0 0}
+.p7-detail-kv>div{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;color:#896f51;border-top:1px solid #f8f4ec;padding-top:6px}
+.p7-detail-kv b{color:#6d1a2e;text-align:right;font-weight:700}
+
+/* Responsive */
+@media(max-width:1000px){
+  .p7-scan-grid{grid-template-columns:1fr}
+  .p7-ov-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:800px){
+  .p7-options{grid-template-columns:1fr}
+  .p7-kv{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .p7-ov-grid{grid-template-columns:repeat(2,1fr)}
+  .p7-activity-row{grid-template-columns:1fr;gap:6px}
+  .p7-activity-filter{align-items:stretch}
+  .p7-activity-filter .btn{justify-content:center}
+  .p7-camera{aspect-ratio:4/3}
+}

@@ -1,0 +1,35 @@
+// Editable knowledge base for the demo chatbot. Keep answers consistent with YOUR booking rules.
+export const SUGGESTIONS = ['How do I book a lab?', 'Find labs in Surat', 'How much does a lab cost?', 'What is the cancellation policy?', 'Show my booking summary'];
+export const CAPABILITIES = 'I can help with booking a lab, finding labs by city or budget, lab prices, lab facilities and computer inventory, payments and invoices, cancellations and refunds, QR check-in, reviews, insurance enquiries, lab-owner accounts, and login or registration. Try asking: "How do I book a lab?", "Find labs in Surat", "How much does a lab cost?", or "Show my booking summary".';
+export const FAQ = [
+  { id: 'booking', test: /how.*(book|reserve)|booking (process|procedure|steps)|steps to book|book a lab|reserve a lab|make a booking|new booking/i,
+    answer: 'To book a lab: 1) browse labs and open one you like, 2) choose a date, start/end time and number of computers, 3) submit the request, 4) the lab owner confirms or rejects it, 5) complete the (test-mode) payment, 6) use your booking confirmation on arrival. You can track every step in your booking history.' },
+  { id: 'cancel', test: /cancel|refund/i,
+    answer: process.env.CANCELLATION_POLICY || 'You can cancel a pending or confirmed booking from your booking history. Cancelling releases the reserved computers. Completed bookings cannot be cancelled. Payments are test-mode simulations, so no real refund is processed.' },
+  { id: 'payment', test: /\bpay\b|payment|upi|card|transaction|test mode/i,
+    answer: 'Payments in LabNova currently run in test mode: they simulate a payment so you can try the full flow. No real money is charged and no card details are collected.' },
+  { id: 'invoice', test: /invoice|receipt|bill\b|billing|gst|tax/i,
+    answer: 'Invoices are generated automatically after payment. Open Invoices from your dashboard to view, download or print the invoice PDF with your booking and tax details.' },
+  { id: 'pricing', test: /price|pricing|cost|rate|charge|fee|cheap|expensive|budget/i, needsLabs: true,
+    answer: 'Every lab sets its own hourly rate, shown on the lab card and detail page. The booking amount is calculated when you book. Ask me for labs in a city or under a budget, for example "labs in Surat under 500".' },
+  { id: 'facilities', test: /facilit|software|wi-?fi|projector|specs?|processor|ram\b|inventory|equipment|configuration/i,
+    answer: 'Each lab page lists its facilities and its computer inventory (processor, RAM, storage, operating system and installed software). Open a lab and check the inventory table before you book.' },
+  { id: 'owner', test: /\bowner\b|list (my|a) lab|add (a )?lab|become.*owner|college/i,
+    answer: 'Lab owners register with the owner role, add a lab (an admin approves it), add computers with their specs, and then approve or reject booking requests from the owner dashboard.' },
+  { id: 'account', test: /register|sign ?up|log ?in|login|account|password|forgot/i,
+    answer: 'Use Register to create a user/company or lab-owner account and Login to sign in with your email. Admin accounts are created by the platform team.' },
+  { id: 'checkin', test: /\bqr\b|check.?in|session start|start the session|complete.*session|on arrival/i,
+    answer: 'Each confirmed and paid booking gets a QR pass in your booking details. Show that QR to the lab owner when you arrive — they scan it or enter the code during the check-in window, and then start and complete your lab session.' },
+  { id: 'reviews', test: /\breview|rating|rate a lab|feedback|\bstars?\b/i,
+    answer: 'After a booking is completed you can leave a 1–5 star rating and a comment from My reviews. Lab ratings on the Explore page come from these verified booking reviews.' },
+  { id: 'insurance', test: /insurance|policy|damage|liability/i,
+    answer: 'Insurance on LabNova is informational only — LabNova does not sell or issue insurance policies. Signed-in users can submit an enquiry from the Insurance page and track its status there.' },
+  { id: 'contact', test: /contact|support|help ?desk|email you|phone number|customer care/i,
+    answer: 'Use the Contact page to send the LabNova team a message. Signed-in users can also raise insurance or support enquiries from the portal.' },
+  { id: 'timings', test: /timing|opening|closes?|open now|hours|slot|when can i (use|book)|schedule/i,
+    answer: 'Each lab page shows its bookable time slots. Choose a date, start time, end time and number of computers when sending a request — the lab owner then confirms or rejects the booking.' },
+  { id: 'labs-info', test: /lab (information|info|details|overview)|about (the |a |computer )?labs?\b|tell me about (computer )?labs?|what (is|are) (a )?computer labs?|how (do|does) (the )?labs? work/i,
+    answer: 'LabNova lists approved computer labs with their city, hourly rate, photos, facilities and a full computer inventory (processor, RAM, storage, OS and installed software). Open any lab card or the Explore page to see live availability, then send a booking request for your preferred date, time slot and number of computers.' },
+  { id: 'about', test: /what is (labnova|this (site|website|platform|app))|about (labnova|this (site|website|platform))|who are you|what are you|what can you do|what can i ask|what do you know|how can you help|what.*(able|can) (to )?answer|list.*(questions?|topics?)|which questions|what questions/i,
+    answer: `LabNova is a computer-lab discovery, booking and management platform. ${CAPABILITIES}` }
+];
