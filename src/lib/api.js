@@ -1,4 +1,5 @@
-const API_BASE = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? '/api' : 'http://localhost:5000/api');
+// Same-origin '/api' works in dev (Vite proxy) and on Vercel (services rewrite /api/* to the backend service).
+const API_BASE = import.meta.env.VITE_API_URL || '/api';
 const TOKEN_KEY = 'labnova_token';
 const USER_KEY = 'labnova_user';
 let onUnauthorized = () => {};

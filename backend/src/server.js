@@ -1,61 +1,8 @@
 import 'dotenv/config';
-import express from 'express';
-import cors from 'cors';
-import helmet from 'helmet';
-import morgan from 'morgan';
-import rateLimit from 'express-rate-limit';
+import app from './app.js';
 import {connectDB} from './config/db.js';
-import authRoutes from './routes/auth.js';
-import labRoutes from './routes/labs.js';
-import computerRoutes from './routes/computers.js';
-import bookingRoutes from './routes/bookings.js';
-import maintenanceRoutes from './routes/maintenance.js';
-import notificationRoutes from './routes/notifications.js';
-import paymentRoutes from './routes/payments.js';
-import reviewRoutes from './routes/reviews.js';
-import insuranceRoutes from './routes/insurance.js';
-import aiRoutes from './routes/ai.js';
-import adminRoutes from './routes/admin.js';
-import analyticsRoutes from './routes/analytics.js';
-import chatbotRoutes from './routes/chatbot.js';
-import ownerRoutes from './routes/owner.js';
-import invoiceRoutes from './routes/invoices.js';
-import financeRoutes from './routes/finance.js';
-import reportRoutes from './routes/reports.js';
-import opsRoutes from './routes/ops.js';
-import {notFound,errorHandler} from './middleware/errors.js';
 
-const app=express();
-app.use(helmet());
-const allowedOrigins=(process.env.CLIENT_ORIGIN||'http://localhost:5173').split(',').map(origin=>origin.trim()).filter(Boolean);
-app.use(cors({origin:(origin,callback)=>{
-  if(!origin||allowedOrigins.includes(origin)||process.env.NODE_ENV!=='production') return callback(null,true);
-  callback(new Error('Origin is not allowed by CORS'));
-}}));
-app.use(express.json({limit:'1mb',verify:(req,res,buf)=>{req.rawBody=buf;}}));
-app.use(morgan('dev'));
-app.use('/api',rateLimit({windowMs:15*60*1000,max:300,standardHeaders:true,legacyHeaders:false}));
-app.get('/api/health',(req,res)=>res.json({success:true,service:'LabNova API',status:'healthy'}));
-app.use('/api/auth',authRoutes);
-app.use('/api/labs',labRoutes);
-app.use('/api/computers',computerRoutes);
-app.use('/api/bookings',bookingRoutes);
-app.use('/api/maintenance',maintenanceRoutes);
-app.use('/api/notifications',notificationRoutes);
-app.use('/api/payments',paymentRoutes);
-app.use('/api/reviews',reviewRoutes);
-app.use('/api/insurance',insuranceRoutes);
-app.use('/api/ai',aiRoutes);
-app.use('/api/admin',adminRoutes);
-app.use('/api/owner',ownerRoutes);
-app.use('/api/analytics',analyticsRoutes);
-app.use('/api/chatbot',chatbotRoutes);
-app.use('/api/invoices',invoiceRoutes);
-app.use('/api/finance',financeRoutes);
-app.use('/api/reports',reportRoutes);
-app.use('/api/ops',opsRoutes);
-app.use(notFound); app.use(errorHandler);
-
+// Local / long-running entry point. On Vercel the Express framework uses app.js directly.
 const port=process.env.PORT||5000;
 connectDB().then(()=>app.listen(port,()=>console.log(`LabNova API running on http://localhost:${port}`)))
  .catch(err=>{console.error('Startup failed:',err.message);process.exit(1);});
